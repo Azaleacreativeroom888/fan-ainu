@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北の文様帳 ― アイヌ文化の学びと記録</title>
+<meta name="description" content="アイヌ文化について学んだことを書き留めていく個人の記録サイト。工芸、言葉、自然観などを少しずつ紹介します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0e1a30;
+    --navy:#1c2d4f;
+    --navy-light:#2c4270;
+    --snow:#f6f8fb;
+    --snow-dim:#c7d2e3;
+    --thread:#b24b32;
+    --ink:#0a1220;
+    --serif:'Shippori Mincho', serif;
+    --sans:'Noto Sans JP', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--navy-deep);
+    color:var(--snow);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.9;
+    letter-spacing:.02em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  .pattern-band{
+    height:26px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='40' viewBox='0 0 60 40'><path d='M6 22 Q6 7 20 7 Q34 7 34 20 Q34 29 25 29 Q19 29 19 23 Q19 19 23 19' fill='none' stroke='%23f6f8fb' stroke-width='2.6' stroke-linecap='round'/><circle cx='48' cy='20' r='2.6' fill='%23f6f8fb'/></svg>");
+    background-repeat:repeat-x;
+    background-position:center;
+    opacity:.85;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 6vw;
+    background:var(--navy-deep);
+    border-bottom:1px solid rgba(246,248,251,.08);
+    flex-wrap:wrap;
+    gap:14px;
+  }
+
+  .brand{
+    font-family:var(--serif);
+    font-size:1.15rem;
+    font-weight:700;
+    letter-spacing:.08em;
+  }
+
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:28px;
+  }
+
+  nav a{
+    font-size:.9rem;
+    letter-spacing:.06em;
+    padding-bottom:4px;
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease, color .25s ease;
+  }
+
+  nav a:hover, nav a:focus-visible{
+    border-color:var(--thread);
+    color:var(--snow);
+  }
+
+  nav a.current{
+    color:var(--snow);
+    border-color:var(--snow-dim);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:120px 6vw 130px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 0%, var(--navy) 0%, var(--navy-deep) 68%);
+  }
+
+  .hero .eyebrow{
+    font-size:.82rem;
+    letter-spacing:.28em;
+    color:var(--snow-dim);
+    margin-bottom:22px;
+  }
+
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(2.1rem, 5vw, 3.4rem);
+    line-height:1.5;
+    letter-spacing:.05em;
+  }
+
+  .hero p.lead{
+    margin-top:26px;
+    font-size:1rem;
+    color:var(--snow-dim);
+    max-width:34em;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* falling snow, ambient, hero only */
+  .snow-layer{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+
+  .flake{
+    position:absolute;
+    top:-10%;
+    width:4px;
+    height:4px;
+    background:var(--snow);
+    border-radius:50%;
+    opacity:.65;
+    animation:fall linear infinite;
+  }
+
+  @keyframes fall{
+    to{ transform:translateY(120vh); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .flake{ animation:none; display:none; }
+  }
+
+  /* ---------- intro ---------- */
+  .intro{
+    max-width:640px;
+    margin:0 auto;
+    padding:90px 6vw 70px;
+  }
+
+  .intro p{
+    font-size:.98rem;
+    color:var(--snow-dim);
+  }
+
+  /* ---------- topics ---------- */
+  .topics{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 6vw 100px;
+  }
+
+  .topic{
+    border-left:2px solid var(--thread);
+    padding:6px 0 6px 26px;
+    margin-bottom:56px;
+  }
+
+  .topic:last-child{ margin-bottom:0; }
+
+  .topic:nth-child(even){
+    margin-left:8%;
+  }
+
+  .topic h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:1.3rem;
+    margin-bottom:12px;
+    letter-spacing:.04em;
+  }
+
+  .topic p{
+    font-size:.92rem;
+    color:var(--snow-dim);
+    max-width:34em;
+  }
+
+  /* ---------- pages ---------- */
+  .pages{
+    background:var(--navy);
+    padding:80px 6vw;
+  }
+
+  .pages-inner{
+    max-width:760px;
+    margin:0 auto;
+  }
+
+  .pages h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:1.1rem;
+    letter-spacing:.06em;
+    color:var(--snow-dim);
+    margin-bottom:34px;
+  }
+
+  .page-list{
+    list-style:none;
+    display:grid;
+    gap:1px;
+    background:rgba(246,248,251,.12);
+  }
+
+  .page-list li{
+    background:var(--navy);
+  }
+
+  .page-list a{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:22px 4px;
+    font-family:var(--serif);
+    font-size:1.05rem;
+    letter-spacing:.03em;
+    transition:padding-left .25s ease;
+  }
+
+  .page-list a:hover, .page-list a:focus-visible{
+    padding-left:14px;
+    color:var(--snow);
+  }
+
+  .page-list .note{
+    font-family:var(--sans);
+    font-size:.78rem;
+    color:var(--snow-dim);
+    letter-spacing:.02em;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:60px 6vw 40px;
+    text-align:center;
+  }
+
+  footer .hub{
+    font-family:var(--serif);
+    font-size:.95rem;
+    letter-spacing:.05em;
+    margin-bottom:26px;
+    display:inline-block;
+    border-bottom:1px solid var(--snow-dim);
+    padding-bottom:3px;
+  }
+
+  footer .notice{
+    font-size:.72rem;
+    color:var(--snow-dim);
+    line-height:1.8;
+    max-width:34em;
+    margin:0 auto 18px;
+  }
+
+  footer .copy{
+    font-size:.72rem;
+    color:rgba(199,210,227,.55);
+  }
+
+  @media (max-width:640px){
+    header{flex-direction:column; align-items:flex-start;}
+    nav ul{gap:18px; flex-wrap:wrap;}
+    .topic:nth-child(even){ margin-left:0; }
+    .hero{padding:90px 6vw 100px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">北の文様帳</div>
+  <nav>
+    <ul>
+      <li><a href="index.html" class="current">index</a></li>
+      <li><a href="blog.html">blog</a></li>
+      <li><a href="gallery.html">gallery</a></li>
+      <li><a href="about.html">about</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="pattern-band" aria-hidden="true"></div>
+
+<section class="hero">
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <p class="eyebrow">AINU CULTURE NOTES</p>
+  <h1>アイヌ文化の<br>学びと記録</h1>
+  <p class="lead">工芸、言葉、自然観、物語――知るほどに奥深いアイヌの世界を、<br>自分なりのペースで少しずつ辿っていく個人の記録帳です。</p>
+</section>
+
+<div class="pattern-band" aria-hidden="true"></div>
+
+<section class="intro">
+  <p>
+    このサイトは、アイヌ文化について学んだことを少しずつ書き留めていく個人の記録帳です。
+    専門的な研究ではなく、一人の学び手としての視点から、工芸や言葉、自然に対する考え方などを
+    自分のペースでまとめています。知れば知るほど奥深く、まだ知らないことばかりですが、
+    その過程そのものを大切に残していきたいと思っています。
+  </p>
+</section>
+
+<section class="topics">
+  <div class="topic">
+    <h2>カムイと自然観</h2>
+    <p>
+      アイヌの世界では、動物や植物、火や水など、あらゆるものにカムイ（神・霊的な存在）が
+      宿ると考えられてきました。自然と人との関係を見つめ直すきっかけになった話を、
+      少しずつ書き留めています。
+    </p>
+  </div>
+  <div class="topic">
+    <h2>文様と手仕事</h2>
+    <p>
+      アットゥシ（樹皮の布）に施される渦巻きや棘のような文様は、魔除けの意味も込められて
+      いたと言われています。刺繍や木彫りなど、手仕事に表れる美しさについて調べたことを
+      まとめています。
+    </p>
+  </div>
+  <div class="topic">
+    <h2>ことばの記録</h2>
+    <p>
+      アイヌ語は口承で伝えられてきた言葉です。ユカㇻ（英雄叙事詩）や日常の言葉にふれる中で
+      感じたこと、覚えたことを、自分用のメモとして残しています。
+    </p>
+  </div>
+</section>
+
+<section class="pages">
+  <div class="pages-inner">
+    <h2>CONTENTS</h2>
+    <ul class="page-list">
+      <li><a href="blog.html">blog <span class="note">学びの記録・日々のメモ</span></a></li>
+      <li><a href="gallery.html">gallery <span class="note">文様・写真・スケッチ</span></a></li>
+      <li><a href="about.html">about <span class="note">このサイトについて</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <a class="hub" href="#">Azalea Creative Room ホームへ</a>
+  <p class="notice">
+    本サイトに掲載する文章・画像の生成AIによる学習目的での利用を禁止します。<br>
+    ご意見・ご感想は <a href="https://formspree.io/f/maqvpvoz" style="border-bottom:1px solid var(--snow-dim);">お問い合わせフォーム</a> よりお願いいたします。
+  </p>
+  <p class="copy">&copy; 2026 北の文様帳</p>
+</footer>
+
+<script>
+  // ambient snow, hero only, respects prefers-reduced-motion via CSS
+  (function(){
+    var layer = document.getElementById('snowLayer');
+    if(!layer) return;
+    var count = window.innerWidth < 640 ? 16 : 28;
+    for(var i=0;i<count;i++){
+      var f = document.createElement('span');
+      f.className = 'flake';
+      var size = (Math.random()*3 + 2).toFixed(1);
+      f.style.width = size + 'px';
+      f.style.height = size + 'px';
+      f.style.left = (Math.random()*100) + '%';
+      f.style.animationDuration = (Math.random()*8 + 7) + 's';
+      f.style.animationDelay = (Math.random()*8) + 's';
+      f.style.opacity = (Math.random()*0.5 + 0.3).toFixed(2);
+      layer.appendChild(f);
+    }
+  })();
+</script>
+
+</body>
+</html>
